@@ -37,14 +37,51 @@ var scenario = ScenarioConfiguration
 
 **Note:** The GitHub repo has some example tests you can see a working example [here](https://github.com/sjclark76/bard/blob/515c7eb9c4490018af6cf4042d0b1fd48c32bd76/Bard/Bard.Tests/BankingTestBase.cs#L14-L32).
 
-# Almost Done
+# Write Our First Test
 
-We've configured our Scenario now. And although we haven't added anything to our StoryBook, assuming our API is running now we can start by calling it. So lets give it a spin.
+We've configured our Scenario now. And although we haven't added anything to our StoryBook, assuming our API is running now we can start by calling it. 
+
+So lets give it a spin by writing a test that calls our fictitious Banking API and creating a new bank account. We expect our API to return a 201 Created response.
 
 ``` c#
-  When
-      .Get("api/bankaccounts/1234");
+[Fact]
+public void When_creating_a_bank_account()
+{
+      Scenario
+              .When
+              .Post("/api/bankaccount/, new BankAccount
+                {
+                    CustomerName = "Kilian Jornet"
+                });
+
+      Scenario
+              .Then
+              .Response
+              .ShouldBe
+              .Created();
+}
 ```
+And we're done. If we look at the output from our Test we should see some nice logging that includes the request and the response
 
+``` 
+****************************************
+*             WHEN                     *
+****************************************
 
+REQUEST: POST api/bankaccounts
+{
+  "id": null,
+  "isActive": false,
+  "customerName": "Kilian Jornet",
+  "balance": 0.0
+}
+
+RESPONSE: Http Status Code:  Created (201)
+Header::Location http://localhost/api/bankaccounts/1
+{
+  "id": 1,
+  "isActive": false,
+  "customerName": "Kilian Jornet",
+  "balance": 0.0
+}```
 
